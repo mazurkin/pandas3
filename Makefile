@@ -1,6 +1,13 @@
 SHELL := /bin/bash
 ROOT  := $(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 
+export PYTHONDONTWRITEBYTECODE = 1
+export PYTHONUNBUFFERED        = 1
+export PYTHONPATH              = $(ROOT)/src
+
+export PIP_DEFAULT_TIMEOUT     = 300
+export POETRY_REQUESTS_TIMEOUT = 300
+
 CONDA_ENV_NAME = pandas3
 
 # -----------------------------------------------------------------------------
@@ -42,6 +49,11 @@ env-poetry-show:
 env-shell:
 	@conda run --no-capture-output --live-stream --name "$(CONDA_ENV_NAME)" \
 		bash
+
+.PHONY: env-python
+env-python:
+	@conda run --no-capture-output --live-stream --name "$(CONDA_ENV_NAME)" \
+		python3
 
 .PHONY: env-info
 env-info:
