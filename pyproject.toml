@@ -1,0 +1,20 @@
+[tool.poetry]
+name = "pandas2-environment"
+version = "0.1.0"
+description = "pandas3 project"
+authors = ["Nick Mazurkin <mazurkin@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "3.12.12"
+
+[tool.poetry.group.platform.dependencies]
+setuptools = "80.3.1"
+
+[tool.poetry.dependencies]
+pandas = "3.0.3"
+pandas-stubs = "3.0.3.260530"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
